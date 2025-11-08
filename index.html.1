@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>跳转拼多多</title>
+</head>
+<body>
+    <script>
+        // 拼多多官方跳转链接（替换成你的口令对应的链接）
+        const pddLink = "https://p.pdd.com/0:/歌起舞动，心动情柔；心想事成平安福，把酒问候；甜情密语平安家，欢欢乐乐。上来hOhfDIs🚁花盘石墨菜金🎑";
+        
+        // 页面加载后自动跳转
+        window.onload = function() {
+            // 优先尝试打开App（通过Scheme），失败则跳网页版
+            try {
+                // 拼多多App的URL Scheme（无需修改）
+                window.location.href = `pdd://pdd.com?url=${encodeURIComponent(pddLink)}`;
+                
+                // 若500毫秒内没打开App，自动跳网页版（兼容未安装App的情况）
+                setTimeout(() => {
+                    window.location.href = pddLink;
+                }, 500);
+            } catch (e) {
+                // 异常情况直接跳网页版
+                window.location.href = pddLink;
+            }
+        };
+    </script>
+</body>
+</html>
